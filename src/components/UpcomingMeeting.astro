@@ -1,0 +1,52 @@
+---
+import { SITE_CONFIG } from "../config/site";
+---
+
+<section
+  id="upcoming-meeting-banner"
+  aria-labelledby="upcoming-meeting-title"
+  class="border-b-4 border-ink bg-highlight"
+>
+  <div class="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div>
+      <p class="font-display text-xs font-bold uppercase tracking-wider">
+        Upcoming meeting
+      </p>
+      <h2 id="upcoming-meeting-title" class="font-display text-xl font-bold">
+        <time datetime="2026-12-14">Monday, December 14, 2026</time>
+      </h2>
+      <p class="text-sm font-medium">
+        The Boston Planning Department is hosting a public meeting to share
+        updates on the land use and transportation components of the plan. This
+        is the first update in almost a year, so tune in and share your
+        thoughts!
+      </p>
+    </div>
+    <a
+      href={SITE_CONFIG.links.officialPlanUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 font-display text-sm font-bold underline decoration-2 underline-offset-2 hover:text-culture"
+    >
+      Meeting details <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<script is:inline>
+  const meetingBanner = document.querySelector('#upcoming-meeting-banner');
+  const dateParts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    })
+      .formatToParts(new Date())
+      .map(({ type, value }) => [type, value])
+  );
+
+  if (`${dateParts.year}-${dateParts.month}-${dateParts.day}` >= '2026-12-15') {
+    meetingBanner.hidden = true;
+  }
+</script>
