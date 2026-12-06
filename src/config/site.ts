@@ -23,12 +23,13 @@ export const SITE_CONFIG = {
 
   /**
    * EMAIL RECIPIENT CONFIGURATION
-   * Add or replace email addresses in `to` and `cc` whenever you are ready.
+   * Add or replace email addresses in `to`, `cc`, and `bcc` whenever you are ready.
    * Multiple emails are automatically joined with commas in mailto: & Gmail links.
    */
   commentRecipients: {
     to: ['Abcommunityplan@boston.gov'],
     cc: ['liz.breadon@boston.gov', 'jennifer.roberts@boston.gov'] as string[],
+    bcc: ['contact@abhousingaction.org'] as string[],
   },
 
   /**
