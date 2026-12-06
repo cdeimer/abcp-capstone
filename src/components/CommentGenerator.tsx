@@ -24,16 +24,24 @@ const DEFAULT_SELECTED_POINTS = [
 
 const SUBJECT_TEMPLATES: Record<PillarId | 'mixed', string[]> = {
   housing: [
-    'Public Comment: Prioritize By-Right Housing & Renter Affordability in the ABCP',
+    'Expand By-Right Housing and Protect Renters in the ABCP',
+    'Allston-Brighton Needs More Affordable Homes and Housing Options',
+    'Support Housing Affordability and More Homes in the Allston-Brighton Community Plan',
   ],
   streets: [
-    'Public Comment: Better Transit & Safer Streets in the Allston-Brighton Community Plan',
+    'Safer Streets and Better Transit for Allston-Brighton',
+    'Improve Bus Service and Street Safety in the Allston-Brighton Community Plan',
+    'Support Reliable Transit and Safer Ways to Travel in Allston-Brighton',
   ],
   culture: [
-    'Public Comment: Support Live Music, Late Hours & Artist Space in the ABCP',
+    "Protect Allston-Brighton's Live Music and Cultural Spaces",
+    "Keep Allston-Brighton's Music Venues and Late-Night Culture Thriving",
+    'Support Artist Space and a Vibrant Nightlife in the ABCP',
   ],
   mixed: [
-    'Public Comment on the Allston-Brighton Community Plan: Housing, Transit & Neighborhood Culture',
+    'Housing, Transit, and Culture in Allston-Brighton',
+    'Homes, Transit, and Arts in the Allston-Brighton Community Plan',
+    'Priorities for an Affordable, Connected, and Creative Allston-Brighton',
   ],
 };
 
@@ -45,11 +53,14 @@ export default function CommentGenerator() {
   const [userName, setUserName] = useState<string>('');
   const [activeFilterBanner, setActiveFilterBanner] = useState<string | null>(null);
 
+  const [subjectVariantIndex, setSubjectVariantIndex] = useState(0);
   const [customSubject, setCustomSubject] = useState<string | null>(null);
   const [customBody, setCustomBody] = useState<string | null>(null);
   const [copiedState, setCopiedState] = useState<'none' | 'body' | 'email'>('none');
 
   useEffect(() => {
+    setSubjectVariantIndex(Math.floor(Math.random() * 3));
+
     const params = new URLSearchParams(window.location.search);
     const themeParam = params.get('theme')?.toLowerCase() as PillarId | undefined;
 
@@ -114,7 +125,7 @@ export default function CommentGenerator() {
     }
 
     const templates = SUBJECT_TEMPLATES[subjectCategory];
-    const subject = `${templates[0]} (${spotObj.label})`;
+    const subject = `${templates[subjectVariantIndex]} (${spotObj.label})`;
 
     const lines: string[] = [];
     lines.push('Hello Allston-Brighton Community Plan team,');
@@ -160,7 +171,7 @@ export default function CommentGenerator() {
       generatedSubject: subject,
       generatedBody: lines.join('\n'),
     };
-  }, [statusId, spotId, selectedPoints, personalNote, userName]);
+  }, [statusId, spotId, selectedPoints, personalNote, userName, subjectVariantIndex]);
 
   const effectiveSubject = customSubject !== null ? customSubject : generatedSubject;
   const effectiveBody = customBody !== null ? customBody : generatedBody;
@@ -467,12 +478,12 @@ export default function CommentGenerator() {
                 >
                   Subject:
                 </label>
-                <input
+                <textarea
                   id="abcp-email-subject"
-                  type="text"
+                  rows={3}
                   value={effectiveSubject}
                   onChange={(e) => setCustomSubject(e.target.value)}
-                  className="mt-1 w-full border-2 border-ink bg-paper px-3 py-2 font-sans text-xs font-bold text-ink focus:bg-white focus:outline-none sm:text-sm"
+                  className="mt-1 w-full resize-y border-2 border-ink bg-paper px-3 py-2 font-sans text-xs font-bold text-ink focus:bg-white focus:outline-none sm:text-sm"
                 />
               </div>
 
