@@ -167,15 +167,17 @@ export default function CommentGenerator() {
 
   const toAddressString = SITE_CONFIG.commentRecipients.to.join(',');
   const ccAddressString = SITE_CONFIG.commentRecipients.cc.join(',');
+  const bccAddressString = SITE_CONFIG.commentRecipients.bcc.join(',');
 
   const mailtoHref = useMemo(() => {
     const params = new URLSearchParams();
     if (ccAddressString) params.set('cc', ccAddressString);
+    if (bccAddressString) params.set('bcc', bccAddressString);
     params.set('subject', effectiveSubject);
     params.set('body', effectiveBody);
     const queryString = params.toString().replace(/\+/g, '%20');
     return `mailto:${toAddressString}?${queryString}`;
-  }, [toAddressString, ccAddressString, effectiveSubject, effectiveBody]);
+  }, [toAddressString, ccAddressString, bccAddressString, effectiveSubject, effectiveBody]);
 
   const gmailHref = useMemo(() => {
     const params = new URLSearchParams({
@@ -186,8 +188,9 @@ export default function CommentGenerator() {
       body: effectiveBody,
     });
     if (ccAddressString) params.set('cc', ccAddressString);
+    if (bccAddressString) params.set('bcc', bccAddressString);
     return `https://mail.google.com/mail/?${params.toString()}`;
-  }, [toAddressString, ccAddressString, effectiveSubject, effectiveBody]);
+  }, [toAddressString, ccAddressString, bccAddressString, effectiveSubject, effectiveBody]);
 
   const handleCopyBody = async () => {
     try {
